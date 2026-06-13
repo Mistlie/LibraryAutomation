@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+
+    <div class="container py-4 text-center">
+
+        <h1 class="display-5 fw-bold">
+            Автоматизированная система
+            «Библиотека»
+        </h1>
+
+        <p class="lead mt-3">
+            Система предназначена для поиска,
+            учета и управления библиотечным фондом.
+        </p>
+
+        <a asp-controller="Books"
+        asp-action="Index"
+        class="btn btn-primary btn-lg mt-3">
+            Перейти в каталог книг
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4>📖 Каталог книг</h4>
+                <p>
+                    Просмотр доступной литературы,
+                    авторов и жанров.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4>🔍 Поиск</h4>
+                <p>
+                    Поиск книг по названию,
+                    автору и жанру.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4>👤 Личный кабинет</h4>
+                <p>
+                    Управление выдачами,
+                    бронированиями и профилем.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,105 @@
+@model IEnumerable<Library.Models.User>
+
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<h2 class="mb-4">
+    Пользователи
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Логин</th>
+            <th>ФИО</th>
+            <th>Email</th>
+            <th>Роль</th>
+            <th>Статус</th>
+            <th>Дата регистрации</th>
+            <th>Последний вход</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var user in Model)
+    {
+        <tr>
+
+            <td>
+                @user.Login
+            </td>
+
+            <td>
+                @user.LastName
+                @user.FirstName
+                @user.MiddleName
+            </td>
+
+            <td>
+                @user.Email
+            </td>
+
+            <td>
+                @user.Role.Name
+            </td>
+
+            <td>
+
+                @if (user.Status == "Active")
+                {
+                    <span class="badge bg-success">
+                        Активен
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">
+                        Заблокирован
+                    </span>
+                }
+
+            </td>
+
+            <td>
+                @user.CreatedAt.ToString("dd.MM.yyyy")
+            </td>
+
+            <td>
+                @(user.LastLoginAt?.ToString("dd.MM.yyyy HH:mm")
+                    ?? "Никогда")
+            </td>
+
+            <td>
+
+                <a asp-action="EditUser"
+                   asp-route-id="@user.UserId"
+                   class="btn btn-sm btn-warning">
+                    Изменить
+                </a>
+
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

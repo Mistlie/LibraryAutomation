@@ -1,0 +1,57 @@
+@model Library.ViewModels.IssueBookViewModel
+
+@{
+    ViewData["Title"] = "Выдача книги";
+}
+
+<h2 class="mb-4">
+    Выдача книги
+</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            <strong>Книга:</strong>
+            @Model.BookTitle
+        </div>
+
+        <div class="mb-3">
+            <strong>Читатель:</strong>
+            @Model.ReaderName
+        </div>
+
+        <form method="post">
+
+            <input asp-for="ReservationId"
+                   type="hidden" />
+
+            <div class="mb-3">
+
+                <label asp-for="DueDate"
+                       class="form-label">
+                    Дата возврата
+                </label>
+
+                <input asp-for="DueDate"
+                       type="date"
+                       class="form-control" />
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Выдать книгу
+            </button>
+
+            <a asp-action="Reservations"
+               class="btn btn-secondary">
+                Отмена
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

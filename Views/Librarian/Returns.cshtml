@@ -1,0 +1,82 @@
+@model IEnumerable<Library.Models.Loan>
+
+@{
+    ViewData["Title"] = "Возврат книг";
+}
+
+<h2 class="mb-4">
+    Возврат книг
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Нет выданных книг.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+
+        <thead>
+            <tr>
+                <th>Книга</th>
+                <th>Читатель</th>
+                <th>Дата выдачи</th>
+                <th>Срок возврата</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        @foreach (var loan in Model)
+        {
+            <tr>
+
+                <td>
+                    @loan.BookCopy.Book.Title
+                </td>
+
+                <td>
+                    @loan.User.LastName
+                    @loan.User.FirstName
+                </td>
+
+                <td>
+                    @loan.IssuedAt.ToString("dd.MM.yyyy")
+                </td>
+
+                <td>
+                    @loan.DueDate.ToString("dd.MM.yyyy")
+                </td>
+
+                <td>
+
+                    <form asp-action="ReturnBook"
+                          asp-route-id="@loan.LoanId"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-sm btn-success">
+                            Принять книгу
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+}

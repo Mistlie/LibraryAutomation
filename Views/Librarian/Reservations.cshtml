@@ -1,0 +1,90 @@
+@model IEnumerable<Library.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Резервирования";
+}
+
+<h2 class="mb-4">
+    Все заявки читателей
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Читатель</th>
+            <th>Книга</th>
+            <th>Тип</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var reservation in Model)
+    {
+        <tr>
+
+            <td>
+                @reservation.User.LastName
+                @reservation.User.FirstName
+            </td>
+
+            <td>
+                @reservation.Book.Title
+            </td>
+
+            <td>
+                @reservation.Comment
+            </td>
+
+            <td>
+                @reservation.ReservedAt.ToString("dd.MM.yyyy HH:mm")
+            </td>
+
+            <td>
+                @reservation.Status
+            </td>
+
+            <td>
+
+                @if (reservation.Status == "Active")
+                {
+                    <form asp-action="ApproveReservation"
+                          asp-route-id="@reservation.ReservationId"
+                          method="post"
+                          class="d-inline">
+
+                        <button type="submit"
+                                class="btn btn-sm btn-success">
+                            Одобрить
+                        </button>
+
+                    </form>
+                }
+                else if (reservation.Status == "Approved")
+                {
+                    <a asp-action="IssueBook"
+                       asp-route-id="@reservation.ReservationId"
+                       class="btn btn-sm btn-primary">
+                        Выдать книгу
+                    </a>
+                }
+
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

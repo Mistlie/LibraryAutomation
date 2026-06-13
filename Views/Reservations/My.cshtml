@@ -1,0 +1,130 @@
+@model IEnumerable<Library.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Мои бронирования";
+}
+
+<h2 class="mb-4">
+    Мои бронирования
+</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        У вас пока нет бронирований.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+
+        <thead class="table-light">
+            <tr>
+                <th>Книга</th>
+                <th>Автор</th>
+                <th>Дата создания</th>
+                <th>Статус</th>
+                <th>Тип заявки</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        @foreach (var reservation in Model)
+        {
+            <tr>
+
+                <td>
+                    @reservation.Book.Title
+                </td>
+
+                <td>
+                    @reservation.Book.Author.FullName
+                </td>
+
+                <td>
+                    @reservation.ReservedAt.ToString("dd.MM.yyyy HH:mm")
+                </td>
+
+                <td>
+
+                    @if (reservation.Status == "Active")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Активна
+                        </span>
+                    }
+                    else if (reservation.Status == "Approved")
+                    {
+                        <span class="badge bg-success">
+                            Одобрена
+                        </span>
+                    }
+                    else if (reservation.Status == "Fulfilled")
+                    {
+                        <span class="badge bg-primary">
+                            Выдана
+                        </span>
+                    }
+                    else if (reservation.Status == "Cancelled")
+                    {
+                        <span class="badge bg-danger">
+                            Отменена
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @reservation.Status
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+
+                    @if (reservation.Comment == "Резервирование")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Резервирование
+                        </span>
+                    }
+                    else if (reservation.Comment == "Заявка на получение")
+                    {
+                        <span class="badge bg-primary">
+                            Заявка на получение
+                        </span>
+                    }
+                    else
+                    {
+                        @reservation.Comment
+                    }
+
+                </td>
+
+                <td>
+
+                    @if (reservation.Status == "Active")
+                    {
+                        <form asp-action="Cancel"
+                              asp-route-id="@reservation.ReservationId"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Отменить
+                            </button>
+
+                        </form>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+}

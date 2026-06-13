@@ -1,0 +1,54 @@
+@model IEnumerable<Library.Models.OperationLog>
+
+@{
+    ViewData["Title"] = "Журнал операций";
+}
+
+<h2 class="mb-4">
+    Журнал операций
+</h2>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Пользователь</th>
+            <th>Тип операции</th>
+            <th>Сущность</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var log in Model)
+    {
+        <tr>
+
+            <td>
+                @log.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+            </td>
+
+            <td>
+                @(log.User?.Login ?? "Система")
+            </td>
+
+            <td>
+                @log.OperationType
+            </td>
+
+            <td>
+                @log.EntityName
+            </td>
+
+            <td>
+                @log.Description
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

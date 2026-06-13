@@ -1,0 +1,152 @@
+@model Library.ViewModels.BookDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Book.Title;
+}
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <h2 class="card-title mb-4">
+            @Model.Book.Title
+        </h2>
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                Автор
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Book.Author.FullName
+            </dd>
+
+            <dt class="col-sm-3">
+                Жанр
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Book.Genre.Name
+            </dd>
+
+            <dt class="col-sm-3">
+                Год издания
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Book.YearPublished
+            </dd>
+
+            <dt class="col-sm-3">
+                ISBN
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Book.Isbn
+            </dd>
+
+            <dt class="col-sm-3">
+                Всего экземпляров
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.TotalCopies
+            </dd>
+
+            <dt class="col-sm-3">
+                Наличие
+            </dt>
+
+            <dd class="col-sm-9">
+
+                @if (Model.AvailableCopies > 0)
+                {
+                    <span class="badge bg-success">
+                        ✓ Есть в наличии
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">
+                        ✗ Нет в наличии
+                    </span>
+                }
+
+            </dd>
+
+        </dl>
+
+        <hr />
+
+        <h5>Описание</h5>
+
+        <p>
+            @(string.IsNullOrWhiteSpace(Model.Book.Description)
+                ? "Описание отсутствует."
+                : Model.Book.Description)
+        </p>
+
+        @if (!User.Identity!.IsAuthenticated)
+        {
+            <a asp-controller="Account"
+            asp-action="Login"
+            class="btn btn-primary me-2">
+                Войдите для бронирования
+            </a>
+        }
+        else if (User.IsInRole("Reader"))
+        {
+            @if (Model.AvailableCopies > 0)
+            {
+                <form asp-action="RequestBook"
+                    asp-route-id="@Model.Book.BookId"
+                    method="post"
+                    class="d-inline">
+
+                    <button type="submit"
+                            class="btn btn-success me-2">
+                        Оформить заявку на получение
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <form asp-action="Reserve"
+                    asp-route-id="@Model.Book.BookId"
+                    method="post"
+                    class="d-inline">
+
+                    <button type="submit"
+                            class="btn btn-warning me-2">
+                        Забронировать книгу
+                    </button>
+
+                </form>
+            }
+        }
+
+        <a asp-controller="Books"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Назад к каталогу
+        </a>
+
+    </div>
+
+</div>

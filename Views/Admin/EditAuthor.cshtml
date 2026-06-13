@@ -1,0 +1,52 @@
+@model Library.ViewModels.EditAuthorViewModel
+
+@{
+    ViewData["Title"] = "Редактирование автора";
+}
+
+<h2 class="mb-4">
+    Редактирование автора
+</h2>
+
+<form method="post">
+
+    <input asp-for="AuthorId" type="hidden" />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All"
+             class="alert alert-danger">
+        </div>
+    }
+
+    <div class="mb-3">
+
+        <label asp-for="FullName"
+               class="form-label">
+            ФИО автора
+        </label>
+
+        <input asp-for="FullName"
+               class="form-control" />
+
+        <span asp-validation-for="FullName"
+              class="text-danger"></span>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Сохранить
+    </button>
+
+    <a asp-action="Authors"
+       class="btn btn-secondary">
+        Отмена
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

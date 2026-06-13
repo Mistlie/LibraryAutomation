@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Библиотека</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Library.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    📚 Библиотека
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="navbarContent">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                            asp-controller="Home"
+                            asp-action="Index">
+                                Главная
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                            asp-controller="Books"
+                            asp-action="Index">
+                                Каталог книг
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Reader"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Reservations"
+                                asp-action="My">
+                                    Мои бронирования
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Librarian"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Librarian"
+                                asp-action="Reservations">
+                                    Резервирования
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Librarian"
+                                asp-action="Returns">
+                                    Возврат книг
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Admin"
+                                asp-action="Books">
+                                    Управление книгами
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Admin"
+                                asp-action="Authors">
+                                    Авторы
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Admin"
+                                asp-action="Genres">
+                                    Жанры
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Admin"
+                                asp-action="Users">
+                                    Пользователи
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                asp-controller="Admin"
+                                asp-action="OperationLogs">
+                                    Журнал операций
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="text-white me-2">
+                                @User.Identity.Name
+                            </span>
+
+                            <span class="badge bg-light text-dark">
+                                @User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value
+                            </span>
+
+                            <a class="btn btn-outline-light"
+                            asp-controller="Profile"
+                            asp-action="Index">
+                                Личный кабинет
+                            </a>
+
+                            <form asp-controller="Account"
+                                asp-action="Logout"
+                                method="post"
+                                class="d-inline">
+
+                                <button type="submit"
+                                        class="btn btn-light">
+                                    Выход
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-light text-white login-btn"
+                            asp-controller="Account"
+                            asp-action="Login">
+                                Вход
+                            </a>
+
+                            <a class="btn btn-light"
+                            asp-controller="Account"
+                            asp-action="Register">
+                                Регистрация
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top mt-5 py-3 text-center text-muted">
+        Автоматизированная система «Библиотека» © 2026
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

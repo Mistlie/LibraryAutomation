@@ -1,0 +1,240 @@
+@model Library.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<h2 class="mb-4">
+    Личный кабинет
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                Информация о пользователе
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Логин:</strong>
+                    @Model.Login
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    @Model.Email
+                </p>
+
+                <p>
+                    <strong>Фамилия:</strong>
+                    @Model.LastName
+                </p>
+
+                <p>
+                    <strong>Имя:</strong>
+                    @Model.FirstName
+                </p>
+
+                @if (!string.IsNullOrWhiteSpace(Model.MiddleName))
+                {
+                    <p>
+                        <strong>Отчество:</strong>
+                        @Model.MiddleName
+                    </p>
+                }
+
+                <p>
+                    <strong>Роль:</strong>
+                    @Model.Role
+                </p>
+
+                <p>
+                    <strong>Дата регистрации:</strong>
+                    @Model.CreatedAt.ToString("dd.MM.yyyy")
+                </p>
+
+                @if (Model.LastLoginAt != null)
+                {
+                    <p>
+                        <strong>Последний вход:</strong>
+                        @Model.LastLoginAt.Value.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                Активность
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Активных бронирований:</strong>
+                    @Model.ActiveReservations
+                </p>
+
+                <p>
+                    <strong>Книг на руках:</strong>
+                    @Model.ActiveLoans
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<a asp-action="ChangePassword"
+   class="btn btn-primary">
+    Изменить пароль
+</a>
+
+@if (Model.Role == "Reader")
+{
+    <hr class="my-4" />
+
+    <h3>
+        Книги на руках
+    </h3>
+
+    @if (Model.ActiveLoansList.Any())
+    {
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <th>Книга</th>
+                    <th>Дата выдачи</th>
+                    <th>Вернуть до</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            @foreach (var loan in Model.ActiveLoansList)
+            {
+                <tr>
+
+                    <td>
+                        @loan.BookCopy.Book.Title
+                    </td>
+
+                    <td>
+                        @loan.IssuedAt.ToString("dd.MM.yyyy")
+                    </td>
+
+                    <td>
+                        @loan.DueDate.ToString("dd.MM.yyyy")
+                    </td>
+
+                </tr>
+            }
+
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            У вас нет книг на руках.
+        </div>
+    }
+
+    <hr class="my-4" />
+
+    <h3>
+        История выдач
+    </h3>
+
+    @if (Model.LoanHistory.Any())
+    {
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <th>Книга</th>
+                    <th>Дата выдачи</th>
+                    <th>Дата возврата</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            @foreach (var loan in Model.LoanHistory)
+            {
+                <tr>
+
+                    <td>
+                        @loan.BookCopy.Book.Title
+                    </td>
+
+                    <td>
+                        @loan.IssuedAt.ToString("dd.MM.yyyy")
+                    </td>
+
+                    <td>
+                        @(loan.ReturnedAt?.ToString("dd.MM.yyyy") ?? "-")
+                    </td>
+
+                    <td>
+
+                        @if (loan.Status == "Active")
+                        {
+                            <span class="badge bg-primary">
+                                На руках
+                            </span>
+                        }
+                        else if (loan.Status == "Returned")
+                        {
+                            <span class="badge bg-success">
+                                Возвращена
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @loan.Status
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            История выдач отсутствует.
+        </div>
+    }
+}

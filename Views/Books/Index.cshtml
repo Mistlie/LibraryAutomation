@@ -1,0 +1,176 @@
+@model IEnumerable<Library.Models.Book>
+
+@{
+    ViewData["Title"] = "Каталог книг";
+}
+
+<h2 class="mb-4">
+    Каталог книг
+</h2>
+
+<form method="get" class="card card-body mb-4">
+
+    <div class="row g-3">
+
+        <div class="col-md-5">
+
+            <input type="text"
+                   name="search"
+                   value="@ViewBag.Search"
+                   class="form-control"
+                   placeholder="Название, автор или ISBN..." />
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="genreId"
+                    class="form-select">
+
+                <option value="">
+                    Все жанры
+                </option>
+
+                @foreach (var genre in ViewBag.Genres)
+                {
+                    if (ViewBag.GenreId != null &&
+                        (int)ViewBag.GenreId == genre.GenreId)
+                    {
+                        <option value="@genre.GenreId" selected>
+                            @genre.Name
+                        </option>
+                    }
+                    else
+                    {
+                        <option value="@genre.GenreId">
+                            @genre.Name
+                        </option>
+                    }
+                }
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2 d-flex align-items-center">
+
+            <div class="form-check">
+
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="onlyAvailable"
+                       value="true"
+                       @(ViewBag.OnlyAvailable ? "checked" : "") />
+
+                <label class="form-check-label">
+                    Только доступные
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <div class="d-flex gap-2">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Найти
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Сброс
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>
+
+<div class="card shadow-sm">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Жанр</th>
+                    <th>Год</th>
+                    <th>В наличии</th>
+                    <th></th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            @foreach (var book in Model)
+            {
+                var availableCopies =
+                    book.BookCopies.Count(c =>
+                        c.Status == "Available");
+
+                <tr>
+
+                    <td>
+                        @book.Title
+                    </td>
+
+                    <td>
+                        @book.Author.FullName
+                    </td>
+
+                    <td>
+                        @book.Genre.Name
+                    </td>
+
+                    <td>
+                        @book.YearPublished
+                    </td>
+
+                    <td>
+
+                        @if (availableCopies > 0)
+                        {
+                            <span class="badge bg-success">
+                                @availableCopies
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Нет
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="Details"
+                           asp-route-id="@book.BookId"
+                           class="btn btn-sm btn-primary">
+                            Подробнее
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
